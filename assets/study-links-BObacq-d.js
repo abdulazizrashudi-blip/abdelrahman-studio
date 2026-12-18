@@ -1,1 +1,1 @@
-var e={14:`zone`,10:`obsidian-hour`,15:`abyss-dive`,9:`maison-de-diamant`,8:`luviana-art`,13:`diwan-al-maani`,20:`nile-basics`,23:`shata-darb`,27:`el-mister`,30:`khyal`},t=(t,n)=>e[t]?`/`+n+`work-`+e[t]+`.html`:null;export{t};
+var e={14:`zone`,10:`obsidian-hour`,15:`abyss-dive`,9:`maison-de-diamant`,8:`luviana-art`,13:`diwan-al-maani`,20:`nile-basics`,23:`shata-darb`,27:`el-mister`,30:`khyal`,31:`ducky`,32:`mashhad-cinema`},t=(t,n)=>e[t]?`/`+n+`work-`+e[t]+`.html`:null;export{t};
