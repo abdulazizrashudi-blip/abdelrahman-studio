@@ -1,0 +1,19 @@
+import{t as e}from"./study-links-BObacq-d.js";function t({lang:t,L:n,items:r}){let i=`/`+t,a=n=>[r[n].name,e(n,t)||r[n].url,r[n].preview];return[[`Signal City`,`مدينة الإشارة`,`Follow the light through five islands.`,`اتبع النور بين خمس جزر.`,null,null,[]],[`Web Quarter`,`حيّ المواقع`,`Web design & interactive 3D`,`مواقع وتجارب ثلاثية الأبعاد`,`web-design.html`,n(`Web design`,`تصميم المواقع`),[a(15),a(13),[n(`Orbit tour`,`جولة المدار`),i+`orbit.html`,`/orbital-view.webp`]]],[`Market Pier`,`رصيف المتاجر`,`Online stores & product launches`,`متاجر إلكترونية وإطلاق المنتجات`,`ecommerce.html`,n(`E-commerce`,`المتاجر`),[a(14),a(9),a(20)]],[`Data Heights`,`أبراج البيانات`,`Applications & management systems`,`تطبيقات وأنظمة إدارة`,`management-systems.html`,n(`Systems`,`الأنظمة`),[a(27),a(26),[n(`Web applications`,`تطبيقات الويب`),i+`web-apps.html`,`/covers/23-sm.webp`]]],[`Frame Theatre`,`مسرح الحركة`,`Motion Graphics Videos`,`موشن جرافيكس`,`motion-graphics-videos.html`,n(`Screening room`,`قاعة العرض`),[`Solar Bloom`,`Phase Shift`,`Move`].map((e,t)=>[e,i+`motion-graphics-videos.html#reel-`+t,`/screen/`+t+`.webp`])],[`Build Lab`,`معمل البرمجة`,`Courses & creative coding`,`الكورسات والبرمجة الإبداعية`,`courses.html`,n(`Courses`,`الكورسات`),[[`Vibe Coding`,`vibe-coding`],[`Full-Stack`,`full-stack`],[`AI Engineering`,`ai-engineering`]].map(([e,t])=>[e,i+`courses.html#`+t,`/covers/lab.webp`])]].map(([e,t,r,a,o,s,c],l)=>({name:n(e,t),sub:n(r,a),url:o?i+o:i,cta:s,links:c,id:l}))}function n(e){let{lang:n,L:r,other:i,link:a,logo:o}=e,s=t(e);return`<div class="city" dir="${r(`ltr`,`rtl`)}">
+ <div class="scene"><picture><source media="(max-aspect-ratio:4/5)" srcset="/city/portrait.webp"><img src="/city/sunset.webp" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas>
+ <div class="pins" dir="ltr">${s.slice(1).map(e=>`<button class="pin" data-stop="${e.id}" aria-label="0${e.id} ${e.name}">0${e.id}</button>`).join(``)}</div></div>
+ <header>${o}<a href="${i}" id="locale">${r(`عربي`,`EN`)}</a><button class="mode" hidden></button><button id="index" aria-expanded="false">☷ &nbsp;${r(`Map`,`الخريطة`)}</button></header>
+ <section class="hud">
+ <div class="title"><small dir="ltr">AS &nbsp; / &nbsp; 00 — 05</small><h1 aria-live="polite">${s[0].name}</h1>
+ <p>${s[0].sub}</p><button class="action">${r(`Start exploring`,`ابدأ الجولة`)} ↗</button></div>
+ <div class="pilot"><div class="aux"><button class="freeze" hidden aria-label="${r(`Pause city`,`إيقاف الحركة`)}">Ⅱ</button><button class="home" data-stop="0">${r(`Overview`,`المدينة`)}</button><button class="auto">${r(`Auto tour`,`جولة تلقائية`)}</button></div>
+ <div class="track" dir="ltr"><button id="back" aria-label="${r(`Previous`,`السابق`)}">←</button>${s.map(e=>`<button data-stop="${e.id}" aria-label="${e.name}" title="${e.name}"></button>`).join(``)}<button id="forward" aria-label="${r(`Next`,`التالي`)}">→</button></div>
+ <div class="hint">${r(`Scroll to fly · Drag to orbit`,`مرّر للتنقّل · اسحب أفقيًا للدوران`)}</div></div>
+ </section>
+ <div class="transmit" role="status"></div>
+ <section class="directory" aria-label="${r(`Districts`,`المناطق`)}">
+ <div class="line"><strong>${r(`City map`,`خريطة المدينة`)}</strong><button class="close" aria-label="${r(`Close`,`إغلاق`)}">×</button></div>
+ <div class="entries">${s.slice(1).map(e=>`<article><button class="goto" data-stop="${e.id}"><small>0${e.id}</small> ${e.name} <span>↗</span></button><p>${e.sub}</p>
+ <div class="tiles">${e.links.map(([e,t,n])=>`<a href="${t}" ${t.startsWith(`https:`)?a:``}><img loading="lazy" src="${n}" alt=""><bdi>${e}</bdi> ↗</a>`).join(``)}</div>
+ <a class="visit" href="${e.url}">${e.cta} ↗</a></article>`).join(``)}</div>
+ <a class="visit" href="/${n}services.html">${r(`Start a project`,`ابدأ مشروعك`)} ↗</a></section>
+ </div>`}export{n as cityPage,t as districts};

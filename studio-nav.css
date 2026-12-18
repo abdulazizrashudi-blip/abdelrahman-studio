@@ -1,0 +1,56 @@
+:host{display:block;position:fixed;inset:0 0 auto;z-index:8000;color:#fffaf1;font:750 14px/1.4 "Manrope Variable",Alex,Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:start;visibility:visible}
+*{box-sizing:border-box}
+a,button,summary{cursor:pointer;color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ff7845;outline-offset:2px}
+.bar,.cap,.brand,nav,button,.card,summary{display:flex;align-items:center}
+.bar,.cap{padding:0 3vw;height:72px;gap:18px;justify-content:space-between}
+.bar{background:linear-gradient(110deg,#121116f5,#191a22e8);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff21}
+.brand{gap:6px;font-size:15px;font-weight:850;line-height:1;letter-spacing:-.6px;text-align:left}
+.brand img{width:36px}
+nav{flex:auto;justify-content:center;gap:clamp(12px,1.7vw,36px)}
+nav a,.lang{padding:12px 0;white-space:nowrap}
+nav a:hover,.lang:hover,[aria-current]{color:#ff8554}
+.cta{background:#fff8ed;color:#14131a;border-radius:40px;padding:12px 18px;white-space:nowrap}
+button{flex:none;justify-content:center;flex-direction:column;gap:4px;background:#fff1;border:1px solid #fff3;border-radius:50%;width:44px;height:44px;font:300 29px Arial}
+button i{width:19px;height:2px;background:#fff7eb;border-radius:2px}
+button:hover,.cta:hover{background:#ff6834;color:#131219}
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;inset:0;padding:0;margin:0;border:0;overflow:hidden;background:radial-gradient(ellipse at 95% 8%,#522922,transparent 48%),#100f15;color:#fff7ef}
+dialog::backdrop{background:#100f15aa}
+.cap{border-bottom:1px solid #ffffff24}
+.cap .lang{margin-inline-start:auto}
+.scroll{height:calc(100% - 72px);overflow-y:auto;overscroll-behavior:contain;padding:12px 6vw calc(24px + env(safe-area-inset-bottom));scrollbar-width:thin}
+.list,.foot{max-width:930px;margin:auto}
+.list>a,summary,details a{border-bottom:1px solid #ffffff25;padding:15px 0;display:flex;gap:15px;align-items:center;font-size:17px}
+.list .card{font-size:clamp(22px,3.3vw,44px);font-weight:800;line-height:1.2;padding:10px 0;min-height:64px}
+.card img{width:clamp(62px,10vw,132px);height:clamp(44px,6vw,76px);object-fit:cover;border-radius:10px;transition:transform .45s}
+.card span{margin-inline-start:auto;color:#ff7442;font-size:21px}
+.card small,summary small{color:#ff9a70;font:12px monospace}
+.card:hover img{transform:rotate(-5deg) scale(1.08)}
+.list a:hover,summary:hover{color:#ff8855}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-inline-start:auto;font-size:21px}
+details[open] summary:after{content:'−'}
+details a{padding-inline:18px;color:#ffd3bb;font-size:16px}
+.foot .cta{display:block;text-align:center;background:#ff743e;padding:16px;margin-top:22px;font-size:17px}
+@media(min-width:1000px) and (max-width:1199px){.bar{font-size:12px;padding:0 2vw;gap:12px}.bar nav{gap:13px}.bar .cta{padding:11px}.brand{font-size:13px}}
+@media(max-width:999px){
+ nav{display:none}.bar .lang{margin-inline-start:auto}
+ .bar,.cap{height:64px;gap:12px;padding:0 4vw}
+ .brand{font-size:13px}.brand img{width:29px}.bar .cta{font-size:12px;padding:10px 12px}
+ .scroll{height:calc(100% - 64px)}
+}
+@media(max-width:540px){.bar,.cap{gap:9px}.list .card{gap:11px;font-size:clamp(18px,5.3vw,24px)}.list .card:nth-child(3):lang(en){font-size:16px}.scroll{padding-inline:5vw}.brand{font-size:12px}.bar .cta{padding:10px}.bar .lang{font-size:12px}}
+@media(max-width:355px){.bar .cta{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:reveal .64s cubic-bezier(.2,.8,.2,1) both}
+ dialog[open] .card{animation:lift .6s calc(.1s + var(--i)*.055s) cubic-bezier(.16,.84,.2,1) both}
+ dialog[open] .card img{animation:unfold .64s calc(.12s + var(--i)*.055s) both}
+ dialog[open] .cap button{animation:turn .64s both}
+ dialog[open].exit{animation:reveal .32s ease-in reverse both}
+ details[open] a{animation:lift .4s both}
+ @keyframes reveal{from{clip-path:inset(0 0 100% round 0 0 55% 55%)}to{clip-path:inset(0 0 0 round 0)}}
+ @keyframes lift{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+ @keyframes unfold{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes turn{from{transform:rotate(-100deg) scale(.5)}to{transform:none}}
+}

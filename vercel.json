@@ -1,0 +1,71 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.abdelrahmanstudio.store"
+        }
+      ],
+      "destination": "https://abdelrahmanstudio.store/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/contact(/)?",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects(/)?",
+      "destination": "/#archive",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/orbit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/orbit.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-films.html",
+      "destination": "/motion-graphics-videos.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/ai-films.html",
+      "destination": "/ar/motion-graphics-videos.html",
+      "permanent": true
+    }
+  ]
+}

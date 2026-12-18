@@ -1,0 +1,54 @@
+
+@media(prefers-reduced-motion:no-preference){
+ .city .scene,#flight .caption{animation:irisAS .65s both}
+ @keyframes irisAS{from{clip-path:circle(0 at 50% 50%);}to{clip-path:circle(75% at 50% 50%)}}
+}
+#flight{height:385svh;position:relative;margin:0;color:#fff;direction:ltr;background:#070913}
+#flight+.cityGate{display:none}
+#flight .lens{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
+#flight .plates,#flight img,#flight .lens:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#flight img:last-child{object-fit:contain;padding:20vmin;background:radial-gradient(#502919,#080911 65%)}
+#flight .lens:after{content:'';background:linear-gradient(#03031480,transparent 40%,#030314e8);pointer-events:none}
+#flight .caption,#flight .controls{position:absolute;z-index:2;left:6%;right:6%;bottom:10%;color:white}
+#flight .caption:lang(ar){direction:rtl}
+#flight .caption a{display:block;color:white;font:800 clamp(28px,5vw,90px)/1.4 "Manrope Variable",Alex,sans-serif}
+#flight .controls{bottom:auto;top:16%;display:flex;gap:8px}
+#flight .advanceAS{margin-left:auto}
+#flight button,#reactor button,.ignite,#reactor a,.deviceSet a{font:700 15px/1.5 "Manrope Variable",Alex,sans-serif;color:white;border:1px solid #ffffff50;background:#111421dc;min-height:44px;padding:10px 17px;border-radius:40px;cursor:pointer}
+#flight [aria-pressed=true],#reactor [aria-pressed=true],button.ignite,#reactor a,.deviceSet a{display:block;background:#ff7037;color:#130800;margin:18px auto;text-align:center;width:fit-content}
+#flight [aria-pressed=true],#reactor [aria-pressed=true]{margin:0}
+#reactor{position:fixed;inset:0;box-sizing:border-box;width:min(94vw,570px);max-height:94dvh;margin:auto;background:#101526;color:white;padding:22px;border:1px solid #fff4;border-radius:24px;overscroll-behavior:contain;overflow:auto;font:600 16px/1.65 "Manrope Variable",Alex,sans-serif}
+#reactor::backdrop{background:#000b}
+#reactor form{float:inline-end}#reactor canvas{display:block;width:100%;height:auto;max-height:27vh}
+#reactor h2{font:800 27px/1.5 "Manrope Variable",Alex,sans-serif;margin:10px 0}
+#reactor :is(.kinds,.options){display:flex;gap:6px;flex-wrap:wrap}
+#reactor label{padding:14px 3px;cursor:pointer}#reactor input{appearance:auto;accent-color:coral;width:18px;height:18px;margin:0 5px}
+.deviceSet{text-align:center;background:radial-gradient(ellipse at top,var(--tone),#10131d 80%);color:white;padding:4% 0;border-radius:22px;margin:35px auto}
+.deviceSet>div{position:relative;perspective:800px;padding:5% 0}
+.deviceSet div img{width:70%;aspect-ratio:16/10;object-fit:cover;border:6px solid #15171f;border-bottom:12px solid #aaa;border-radius:12px;transform:rotateY(12deg);box-shadow:0 18px 35px #0007;margin:auto}
+.deviceSet div img+img{position:absolute;right:9%;bottom:3%;width:21%;aspect-ratio:9/18;border:5px solid #18181c;border-radius:15%;transform:rotateY(-16deg)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.deviceSet>div{animation:asLift linear both;animation-timeline:view()}@keyframes asLift{from{transform:translateY(8%) rotate(-4deg)}to{transform:translateY(-8%) rotate(4deg)}}}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}#flight{height:240svh}}
+
+#flight .controls button{width:auto;height:auto;white-space:nowrap;position:static;transform:none;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;padding:8px 13px}#flight .controls button[hidden]{display:none}#reactor .kinds button{width:auto;padding:7px 10px}#reactor form button{width:44px;padding:0}#reactor .options{font-size:14px}
+
+#flight .route3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .32s ease;z-index:1;pointer-events:none}#flight .flying .route3d{opacity:1}#flight .flying .plates{visibility:hidden}#flight .flying .plates img{visibility:hidden!important}#flight .lens:after{z-index:1}#flight{height:520svh} @media(prefers-reduced-motion:reduce){#flight{height:240svh}}
+
+#flight .caption{bottom:max(6%,env(safe-area-inset-bottom))}#flight .caption a{font-size:clamp(24px,4.2vw,74px)}
+
+html:not(.studio-ready) studio-nav{visibility:hidden}
+.studio-ready{scroll-padding-top:80px}
+.studio-open,.studio-open body{overflow:hidden!important}
+.studio-ready main>header,.studio-ready .room>nav,.studio-ready .lab>nav,.studio-ready .article>nav{visibility:hidden!important;pointer-events:none!important}
+.studio-ready .city header :is(.logo,#locale){display:none}
+.studio-ready .city header{position:fixed;top:75px;padding:0 3vw;justify-content:flex-start;width:auto;inset-inline-start:0}
+.studio-ready .city .directory{top:72px}
+@media(max-width:999px){.studio-ready .city .directory{top:64px}.studio-ready .city header{top:68px}}
+@media(max-width:780px) and (orientation:portrait){
+.studio-ready .city header{padding:0 7px;gap:4px}
+.studio-ready .city .aux{position:fixed;inset-inline-end:7px;top:68px;left:auto;translate:none;gap:4px}
+.studio-ready .city:lang(ar) .aux{left:7px;right:auto}
+.studio-ready .city:lang(en) .aux{right:7px;left:auto}
+.studio-ready .city :is(header,.aux) button{padding:0 8px;min-width:32px;min-height:36px;font-size:11px}
+}
+@media(max-width:365px){.studio-ready .city .aux .home{display:none}}
