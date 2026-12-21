@@ -1,6 +1,7 @@
 const ar=location.pathname.startsWith('/ar/'),L=(a,b)=>ar?b:a,base=ar?'/ar/':'/',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const $=s=>document.querySelector(s), home=$('.cityGate'),city=$('.city'),work=$('video[src^="/studies"]')
 const tag=(n,html)=>{let a=document.createElement(n);a.innerHTML=html;return a}
+const toPlot=()=>$('#plot')?$('#plot').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}):$('.ignite').click()
 const wa=t=>'https://wa.me/201033640833?text='+encodeURIComponent(t)
 let audio
 function air(){
@@ -15,7 +16,7 @@ if(home||city||work){
  dialog.setAttribute('data-lenis-prevent','');dialog.id='reactor';dialog.dir=L('ltr','rtl');document.body.append(dialog)
  const open=tag('button',L('Build a brief','صمّم طلبك')+' ✦');open.className='ignite'
  if(city){$('.directory .line').after(open);}
- else if(home)home.after(open)
+ else if(home){const slot=$('#plot .more');slot?slot.append(open):home.after(open);if(slot)open.textContent=L('Or write a detailed brief','أو اكتب طلبك بالتفصيل')}
  else work.closest('figure').after(open)
  open.onclick=()=>{dialog.showModal();draw()}
 
@@ -103,8 +104,8 @@ if(home){
   panel.querySelector('.advanceAS').textContent=i===5?L('Start','ابدأ'):L('Next →','التالي ←')
   if(!reduce)link.animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:330})
  }
- link.onclick=e=>{if(current===5){e.preventDefault();$('.ignite').click()}}
- panel.querySelector('.advanceAS').onclick=()=>{if(current===5)return $('.ignite').click();scrollTo({top:scrollY+panel.getBoundingClientRect().top+(current+1)*(panel.offsetHeight-lens.offsetHeight)/5,behavior:reduce?'instant':'smooth'})}
+ link.onclick=e=>{if(current===5){e.preventDefault();toPlot()}}
+ panel.querySelector('.advanceAS').onclick=()=>{if(current===5)return toPlot();scrollTo({top:scrollY+panel.getBoundingClientRect().top+(current+1)*(panel.offsetHeight-lens.offsetHeight)/5,behavior:reduce?'instant':'smooth'})}
  panel.querySelector('.fx').onclick=async e=>{
   const btn=e.currentTarget
   if(!audio)audio=new AudioContext()
