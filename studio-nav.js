@@ -6,8 +6,6 @@ const entries=[
  ['',L('Home','الرئيسية'),'sculpture.webp'],
  ['#archive',L('Work','الأعمال'),'covers/14-sm.webp'],
  ['motion-graphics-videos.html',L('Motion Graphics Videos','موشن جرافيكس'),'screen/0.webp'],
- ['orbit.html',L('Orbit','المدار'),'orbital-view.webp'],
- ['signal-city.html',L('Signal City','مدينة الإشارة'),'city/portrait.webp'],
  ['services.html',L('Services','الخدمات'),'covers/15-sm.webp'],
  ['courses.html',L('Courses','الكورسات'),'covers/lab.webp']]
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -69,3 +67,10 @@ root.addEventListener('click',e=>{
  }
 })
 
+
+// fetch a page as soon as a finger or pointer lands on its link, so moving between pages feels instant
+if(HTMLScriptElement.supports?.('speculationrules')){
+ const s=document.createElement('script');s.type='speculationrules'
+ s.textContent=JSON.stringify({prefetch:[{where:{href_matches:'/*'},eagerness:'moderate'}]})
+ document.head.append(s)
+}

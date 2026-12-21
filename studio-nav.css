@@ -54,3 +54,5 @@ details a{padding-inline:18px;color:#ffd3bb;font-size:16px}
  @keyframes unfold{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  @keyframes turn{from{transform:rotate(-100deg) scale(.5)}to{transform:none}}
 }
+
+@media(max-width:999px),(pointer:coarse){.bar{background:#131218;backdrop-filter:none}}

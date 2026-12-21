@@ -1,11 +1,8 @@
 /* Home page: order, readable sizes, and the "your place here" scene */
-#work{height:380svh}
-.travelling.light #work{height:300svh}
 
 #plot{position:relative;isolation:isolate;min-height:max(100svh,720px);display:flex;align-items:center;padding:96px var(--pad) 56px;background:#1b0f24;color:#fff6ea;overflow:hidden;font:600 17px/1.65 "Manrope Variable",Alex,sans-serif}
-#plot canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
 #plot:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0a0a10,#0a0a1000 13% 88%,#0a0a10)}
-#plot .deed{width:min(440px,100%);box-sizing:border-box;padding:28px;border-radius:26px;background:#140d21d9;border:1px solid #ffffff26;box-shadow:0 26px 70px #07030f80;backdrop-filter:blur(14px)}
+#plot .deed{width:min(440px,100%);box-sizing:border-box;padding:28px;border-radius:26px;background:#140d21d9;border:1px solid #ffffff26;box-shadow:0 26px 70px #07030f80;}
 #plot small{font-size:15px;font-weight:700;color:#ffb087;letter-spacing:0}
 #plot h2{font:800 clamp(38px,4.4vw,64px)/1.2 "Manrope Variable",Alex,sans-serif;letter-spacing:-.03em;margin:6px 0 8px;text-transform:none}
 #plot h2:lang(ar){letter-spacing:0;font-family:Alex;line-height:1.35}
@@ -28,22 +25,17 @@
 #plot .keep{flex:1 0 auto;min-height:54px;padding:4px 20px;border-radius:40px;border:1px solid #ffffff60;background:none;color:inherit;font:700 16px/1 "Manrope Variable",Alex,sans-serif;cursor:pointer}
 #plot .keep[hidden]{display:none}
 #plot .keep:hover{background:#fff2}
-#plot .more button.ignite{display:block;margin:12px auto 0;min-height:44px;padding:6px 10px;background:none;border:0;color:#ffd0b5;text-decoration:underline;text-underline-offset:5px;font-size:15px}
 #plot :is(a,button):focus-visible{outline:3px solid #ffb087;outline-offset:3px}
-#plot.flat{background:#1b0f24 url(/city/sunset.webp) center/cover}
-#plot.flat canvas{display:none}
-#plot.flat:after{content:attr(data-name);position:absolute;top:22%;inset-inline-end:12%;padding:10px 34px;border:4px solid #ff7a35;border-radius:20px;background:#170d26cc;font:800 clamp(28px,4vw,60px)/1.5 "Manrope Variable",Alex,sans-serif;text-shadow:0 0 24px #ff7a35}
 @media(max-width:900px),(max-aspect-ratio:21/20){
  #plot{display:block;padding:min(66svh,128vw) 14px 40px}
- #plot canvas{height:min(76svh,146vw)}
  #plot:before{background:linear-gradient(#0a0a10,#0a0a1000 70px),linear-gradient(#0a0a1000 min(58svh,112vw),#1b0f24 min(75svh,144vw))}
  #plot .deed{width:min(560px,100%);margin:auto;padding:22px 18px;background:#170e25f0;backdrop-filter:none}
  #plot h2{font-size:38px}
  #plot .types span{padding:0 15px}
- #plot.flat{background-size:auto 76svh;background-position:top}
-}
+ }
 
-.grid.short>:nth-child(n+9){display:none!important}
+.grid.short>:nth-child(n+10){display:none!important}
+@media(max-width:1000px){.grid.short>:nth-child(9){display:none!important}}
 .showAll{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin:44px auto 0;padding:8px 34px;border-radius:50px;border:1px solid #ffffff70;background:#0c0a12b0;color:#fff;font:750 18px/1.3 "Manrope Variable",Alex,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .showAll:hover,.showAll:focus-visible{background:#ff6a2a;color:#170800;border-color:#ff6a2a}
 .showAll[hidden]{display:none}
@@ -70,16 +62,12 @@
 @media(max-width:800px){
  .statement p br{display:none}
  .statement p{max-width:32ch;margin-inline:auto;font-size:16px}
- .travelling.light [data-card] .photo{width:min(90vw,58svh);aspect-ratio:5/4}
- .travelling.light [data-card] .photo img{width:100%;height:100%;object-fit:cover}
- .travelling.light .rail{inset:19% 0 31%}
 }
 #plot{scroll-margin-top:-80px}
 #plot h2{font-size:clamp(36px,3vw,46px)}
 #plot h2:lang(ar){font-size:clamp(38px,4vw,58px)}
 @media(min-width:901px){#plot{padding-top:88px;padding-bottom:28px}#plot .deed{padding:22px 26px 12px}}
-#plot :is(.go,.more){margin:0;padding:0;min-height:0;height:auto}
-#plot .more button.ignite{margin:8px auto 0}
+#plot .go{margin:0;padding:0;min-height:0;height:auto}
 #proof{position:relative;padding:14svh var(--pad) 12svh;color:#fff8ee;background:linear-gradient(#0a0a1000,#0a0a10d9 14svh,#0a0a10d9 calc(100% - 14svh),#0a0a1000);font:600 17px/1.65 "Manrope Variable",Alex,sans-serif}
 #proof .head{max-width:720px;margin-bottom:38px}
 #proof small{color:#ffa677;font-weight:700}
@@ -106,3 +94,54 @@
 #proof .say :is(strong,b){text-align:start}
 #proof:dir(rtl) .say :is(strong,b){text-align:right}
 @media(max-width:560px){#proof .site b{font-size:13px;white-space:nowrap}#proof .site i{display:none}}
+
+/* ---------- smooth everywhere: nothing here repaints while scrolling ---------- */
+html{scroll-behavior:smooth;background:#0a0a10}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.still{background:#0a0a10}
+.still main{background:linear-gradient(#0a0a10,#140c18 45%,#0c0a12 70%,#1a0d10)}
+.still #top,.lagoon.still #top{height:100svh;min-height:600px}
+.lagoon.still #top .pin{position:relative;height:100%;overflow:hidden}
+.still .statement,.still .deck{text-shadow:none}
+.still .dusk{transform:none;width:100%}
+.still :is(.grid .photo,.grid [data-id] .photo,.cinema figure){animation:none!important;transform:none}
+.still .grid .photo{box-shadow:none}
+.still .script,.still .bio{text-shadow:none}
+.still #archive{background:none}
+.still .grid [hidden]{display:none!important}
+.still .cinema figure{box-shadow:none}
+
+.emblem{position:absolute;left:71%;top:45%;width:min(46vw,76svh);translate:-50% -50%;z-index:-1;pointer-events:none}
+.emblem img{display:block;width:100%;height:auto}
+.emblem .mark{will-change:transform;animation:hover 7s ease-in-out infinite}
+.emblem .water{position:absolute;top:101%;left:0;height:54%;opacity:.8}
+@keyframes hover{0%,100%{transform:translate3d(0,-1.4%,0) rotate(-1.2deg)}50%{transform:translate3d(0,1.8%,0) rotate(1.4deg)}}
+@media(prefers-reduced-motion:reduce){.emblem .mark{animation:none}}
+@media(max-width:800px){
+ .emblem{left:50%;top:33%;width:min(84vw,43svh)}
+ .emblem .water{display:none}
+ .lagoon.still #top .statement{top:auto;bottom:calc(4svh + 74px);translate:0}
+}
+
+#plot .view{position:absolute;inset:0;overflow:hidden;z-index:-2;background:#8b3450}
+#plot .stage{position:absolute;left:67%;top:50%;transform-origin:50% 50%}
+#plot[dir=rtl] .stage{left:33%}
+#plot .stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#plot .rise{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+#plot .rise img[src]{visibility:visible}
+#plot .rise:has(img[src]){visibility:visible}
+#plot :is(.plate,.face){position:absolute;left:0;top:0;transform-origin:0 0;font:800 100px/1 "Manrope Variable",Alex,sans-serif;white-space:nowrap}
+#plot .plate{display:flex;align-items:center;justify-content:center}
+#plot .plate b{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:188px;min-width:430px;padding:0 55px;border-radius:42px;border:8px solid var(--tone);background:#170d26e0;color:#fff8ec;text-shadow:0 0 24px var(--tone);font-weight:800}
+#plot .face{display:none}
+#plot.built .face{display:block}
+#plot .face b{position:absolute;translate:-50% -50%;transform:translate(-50%,-50%);translate:none;font-weight:800}
+#plot .keep[hidden]{display:none}
+@media(max-width:900px),(max-aspect-ratio:21/20){
+ #plot .view{bottom:auto;height:min(76svh,120vw)}
+ #plot .stage,#plot[dir=rtl] .stage{left:50%}
+ #plot{padding-top:min(68svh,108vw)}
+ #plot:before{background:linear-gradient(#0a0a10,#0a0a1000 70px),linear-gradient(#1b0f2400 min(56svh,92vw),#1b0f24 min(76svh,120vw))}
+}
+@media(min-width:801px){.emblem{top:50%;width:min(41vw,68svh)}}
+@media(max-width:800px){.lagoon.still .deck button span{display:none}}

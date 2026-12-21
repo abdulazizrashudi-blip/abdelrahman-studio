@@ -1,4 +1,4 @@
-// "Your place here": visitors type a name and watch their building rise.
+// "Your place here", drawn offline: _src/plot-frames.py saves every building as a picture so phones never run 3D.
 import { t as WebGLRenderer } from "../assets/three.module-DXszfDYw.js";
 import {
   Mn as RenderTarget, K as Mesh, N as Group, X as Lambert, q as Basic, cn as Shader, sn as Scene, it as Camera,
@@ -636,7 +636,7 @@ export function mountPlot(canvas, { ar, coarse, still }) {
     mx += (px0 - mx) * 0.05; my += (py0 - my) * 0.05;
     const pull = has ? ease(clamp(age / 3.2)) : 1;
     const yaw = 0.2 + Math.sin(t * 0.11) * 0.16 + mx * 0.16 + (1 - pull) * -0.5;
-    const top = has ? current.sign : 9.4;
+    const top = fixedTop || (has ? current.sign : 9.4);
     const dist = ((tall ? 33 : 33.5) + Math.max(0, top - 10.4) * 1.5) * (0.78 + 0.22 * pull), high = 3.4 + 2.5 * pull - my * 1.4;
     const aim = (tall ? 5.4 : 6.1) + Math.max(0, top - 11) * 0.35 * pull + (1 - pull) * -1.2;
     camera.position.set(Math.sin(yaw) * dist, high, Math.cos(yaw) * dist);
@@ -644,7 +644,7 @@ export function mountPlot(canvas, { ar, coarse, still }) {
     under.position.set(camera.position.x, -high, camera.position.z);
     under.lookAt(0, -aim, 0);
   }
-  let flip = 0;
+  let flip = 0, fixedTop = 0;
   function render() {
     pose(time.value);
     if (!coarse || flip++ % 2 === 0) {
@@ -721,6 +721,26 @@ export function mountPlot(canvas, { ar, coarse, still }) {
         resize();
         o.toBlob(ok, "image/jpeg", 0.92);
       });
+    },
+    // one finished picture plus where the name belongs on it (corners in 0..1)
+    still(type, w, h) {
+      still = false; cancelAnimationFrame(raf); raf = 0; seen = false;
+      name = type ? " " : ""; kind = type || "site"; construct();
+      if (type) { const { g, w: a, h: b, map } = current.face; current.spec.draw(g, a, b, "", "#" + new Color(current.spec.tone).getHexString()); map.needsUpdate = true; }
+      renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+      seaSize.value.x = w; seaSize.value.y = h; target.setSize(w >> 1, h >> 1); px.value = h * 0.9;
+      tall = w < h;
+      [camera, under].forEach((c) => { c.clearViewOffset(); c.aspect = w / h; c.fov = tall ? 37 : 31; c.updateProjectionMatrix(); });
+      fixedTop = 12; time.value = 3; born = -99; mx = my = px0 = py0 = 0; flip = 0; if (type) name = "x";
+      letters.material.colorWrite = false;
+      render();
+      const spot = (mesh, W2, H2) => {
+        mesh.updateWorldMatrix(true, false);
+        return [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => { const p = new V3((x * W2) / 2, (y * H2) / 2, 0).applyMatrix4(mesh.matrixWorld).project(camera); return [(p.x + 1) / 2, (1 - p.y) / 2]; });
+      };
+      let screen = null;
+      if (type) current.group.traverse((m) => { if (m.material === current.owned[0]) { const g = m.geometry.parameters; screen = spot(m, g.width, g.height); } });
+      return { url: canvas.toDataURL("image/png"), sign: spot(letters, 1, 0.25), screen };
     },
     // used by tests to look at one exact moment
     at(t) { still = false; cancelAnimationFrame(raf); seen = false; time.value = t; mx = px0; my = py0; render(); },
