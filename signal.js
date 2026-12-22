@@ -1,7 +1,6 @@
 const ar=location.pathname.startsWith('/ar/'),L=(a,b)=>ar?b:a,base=ar?'/ar/':'/',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
-const $=s=>document.querySelector(s), home=$('.cityGate'),city=$('.city'),work=$('video[src^="/studies"]')
+const $=s=>document.querySelector(s), home=$('#films'),work=$('video[src^="/studies"]')
 const tag=(n,html)=>{let a=document.createElement(n);a.innerHTML=html;return a}
-const toPlot=()=>$('#plot')?$('#plot').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}):$('.ignite').click()
 const wa=t=>'https://wa.me/201033640833?text='+encodeURIComponent(t)
 let audio
 function air(){
@@ -11,12 +10,11 @@ function air(){
  let n=audio.createBufferSource(),f=audio.createBiquadFilter()
  f.frequency.value=1050;n.buffer=b;n.connect(f).connect(audio.destination);n.start()
 }
-if(home||city||work){
+if(home||work){
  const dialog=tag('dialog','<form method="dialog"><button aria-label="'+L('Close','إغلاق')+'">×</button></form><small>AS / SIGNAL CORE</small><canvas width="640" height="260" aria-hidden="true"></canvas><h2>'+L('Shape your project','شكّل مشروعك')+'</h2><div class="kinds"></div><div class="options"></div><a target="_blank" rel="noopener">'+L('Continue on WhatsApp','كمّل على واتساب')+' ↗</a>')
  dialog.setAttribute('data-lenis-prevent','');dialog.id='reactor';dialog.dir=L('ltr','rtl');document.body.append(dialog)
  const open=tag('button',L('Build a brief','صمّم طلبك')+' ✦');open.className='ignite'
- if(city){$('.directory .line').after(open);}
- else if(home){const slot=$('#plot .more');slot?slot.append(open):home.after(open);if(slot)open.textContent=L('Or write a detailed brief','أو اكتب طلبك بالتفصيل')}
+ if(home)home.after(open)
  else work.closest('figure').after(open)
  open.onclick=()=>{dialog.showModal();draw()}
 
@@ -63,68 +61,3 @@ if(work){
  deck.className='deviceSet';deck.style.setProperty('--tone',shade);work.closest('figure').before(deck)
  }
 }
-
-if(home){
- const panel=tag('div','<div class="lens"><div class="plates"></div><div class="controls"><button class="fx">FX ○</button><button class="tilt" hidden>'+L('Tilt','ميل')+'</button><button class="advanceAS">'+L('Next','التالي')+' →</button></div><div class="caption"><small></small><a></a></div></div>')
- panel.id='flight';home.before(panel)
- const chapters=[
- ['city/'+(innerWidth<innerHeight?'portrait':'sunset')+'.webp','signal-city.html','Signal City','مدينة الإشارة'],
- ['city/district-1'+(innerWidth<innerHeight?'-sm':'')+'.webp','signal-city.html#stop-1','Web Quarter','حيّ المواقع'],
- ['covers/15.webp','work-abyss-dive.html','Abyss Dive','أعماق المحيط'],
- ['screen/0.webp','motion-graphics-videos.html','Motion Graphics Videos','موشن جرافيكس'],
- ['covers/lab.webp','courses.html','Build Lab','معمل البرمجة'],
- ['icon.svg','#core','Signal Core','صمّم مشروعك']]
- const planes=chapters.map(([src])=>{const img=new Image();img.loading='lazy';if(reduce||navigator.connection?.saveData||src.startsWith('city/sunset')||src.startsWith('city/portrait'))img.src='/'+src;img.alt='';$('.plates').append(img);return img})
- const lens=panel.firstChild,link=panel.querySelector('a')
- lens.addEventListener('lite-view',()=>{planes.forEach((img,i)=>img.src='/'+chapters[i][0]);plot()})
- let current=-1,tick=0,flight
- function launch(){
-  if(reduce||navigator.connection?.saveData||flight)return
-  flight=window.startSignalFlight(lens);plot()
- }
- if(window.startSignalFlight)launch()
- else window.addEventListener('signal-ready',launch,{once:true})
- function plot(){
-  tick=0
-  const r=panel.getBoundingClientRect()
-  if((r.bottom<0||r.top>innerHeight)&&current>=0)return
-  const n=Math.max(0,Math.min(5,-r.top/Math.max(1,r.height-lens.offsetHeight)*5)),i=Math.round(n)
-  flight?.seek(n);if(!lens.classList.contains("flying"))planes.forEach((img,j)=>{
-   const v=n-j
-   img.style.visibility=Math.abs(v)>1?'hidden':'visible'
-   if(Math.abs(v)>1)return
-   img.style.opacity=j===0||v>=0?1:Math.max(0,1+v)
-   img.style.transform=reduce?'none':'scale('+ (1.06+Math.max(0,v)**2*1.6+Math.min(0,v)**2*.18)+') rotate('+v*4+'deg)'
-  })
-  if(i===current)return
-  if(current>=0)air()
-  current=i;link.href=base+chapters[i][1];link.textContent=chapters[i][ar?3:2]+' ↗'
-
-  panel.querySelector('small').textContent='AS   /   0'+(i+1)+' — 06'
-  panel.querySelector('.advanceAS').textContent=i===5?L('Start','ابدأ'):L('Next →','التالي ←')
-  if(!reduce)link.animate([{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],{duration:330})
- }
- link.onclick=e=>{if(current===5){e.preventDefault();toPlot()}}
- panel.querySelector('.advanceAS').onclick=()=>{if(current===5)return toPlot();scrollTo({top:scrollY+panel.getBoundingClientRect().top+(current+1)*(panel.offsetHeight-lens.offsetHeight)/5,behavior:reduce?'instant':'smooth'})}
- panel.querySelector('.fx').onclick=async e=>{
-  const btn=e.currentTarget
-  if(!audio)audio=new AudioContext()
-  else if(audio.state==='running'){await audio.suspend();btn.textContent='FX ○';return}
-  await audio.resume();btn.textContent='FX ●';air()
- }
- const tilt=panel.querySelector('.tilt')
- if(window.DeviceOrientationEvent&&!reduce){
-  tilt.hidden=false
-  function move(e){flight?.tilt(e.gamma);panel.querySelector('.plates').style.translate=Math.min(10,Math.max(-10,e.gamma/2))+'px 0'}
-  tilt.onclick=async()=>{
-   try{
-    if(tilt.ariaPressed==='true'){removeEventListener('deviceorientation',move);move({gamma:0});tilt.ariaPressed='false';return}
-    if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return
-    addEventListener('deviceorientation',move);tilt.ariaPressed='true'
-   }catch{tilt.hidden=true}
-  }
- }
- const cue=()=>{if(flight&&lens.classList.contains("flying"))plot();else if(!tick)tick=requestAnimationFrame(plot)}
- addEventListener('scroll',cue,{passive:true});addEventListener('resize',cue);plot()
-}
-

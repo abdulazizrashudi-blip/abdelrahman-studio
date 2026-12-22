@@ -66,6 +66,16 @@
       "source": "/ar/ai-films.html",
       "destination": "/ar/motion-graphics-videos.html",
       "permanent": true
+    },
+    {
+      "source": "/signal-city.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/signal-city.html",
+      "destination": "/ar/",
+      "permanent": true
     }
   ]
 }

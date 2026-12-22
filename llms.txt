@@ -1,7 +1,6 @@
 # Abdelrahman Studio | عبد الرحمن استوديو
 > Abdelrahman Mohamed (عبدالرحمن محمد) is the independent web designer, developer and motion designer behind Abdelrahman Studio.
 ## Portfolio
-- [Signal City](https://abdelrahmanstudio.store/signal-city.html) · [مدينة الإشارة](https://abdelrahmanstudio.store/ar/signal-city.html)
 - [English](https://abdelrahmanstudio.store/)
 - [أعمال عبدالرحمن محمد](https://abdelrahmanstudio.store/ar/)
 ## Services

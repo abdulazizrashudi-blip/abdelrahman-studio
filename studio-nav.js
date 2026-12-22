@@ -6,18 +6,18 @@ const entries=[
  ['',L('Home','الرئيسية'),'sculpture.webp'],
  ['#archive',L('Work','الأعمال'),'covers/14-sm.webp'],
  ['motion-graphics-videos.html',L('Motion Graphics Videos','موشن جرافيكس'),'screen/0.webp'],
- ['services.html',L('Services','الخدمات'),'covers/15-sm.webp'],
- ['courses.html',L('Courses','الكورسات'),'covers/lab.webp']]
+ ['courses.html',L('Courses','الكورسات'),'covers/lab.webp'],
+ ['orbit.html',L('Orbit','المدار'),'orbital-view.webp'],
+ ['services.html',L('Services','الخدمات'),'covers/15-sm.webp']]
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;')
 const anchor=([url,name,img],i,card=false)=>'<a href="'+base+url+'" '+(page===url?'aria-current="page"':'')+(card?' class="card" style="--i:'+i+'"':'')+'>'+(card?'<small>0'+(i+1)+'</small><img loading="lazy" alt="" src="/'+img+'">':'')+'<bdi>'+esc(name)+'</bdi>'+(card?'<span>↗</span>':'')+'</a>'
 const label=L('Menu','القائمة'),close=L('Close menu','إغلاق القائمة')
 const brand='<a class="brand" dir="ltr" href="'+base+'"><img src="/icon.svg" alt="">Abdelrahman<br>Studio</a>'
 const lang='<a class="lang" href="'+(ar?'/':'/ar/')+page+'">'+L('عربي','EN')+'</a>'
 const cta='<a class="cta" target="_blank" rel="noopener" href="https://wa.me/201033640833?text='+encodeURIComponent(L('Hello Abdelrahman Studio, I would like to discuss a project.','أهلاً عبدالرحمن استوديو، حابب أتكلم معاكم عن مشروع.'))+'">'+L('Start a project','ابدأ مشروعك')+' ↗</a>'
-const build='<a class="cta" href="'+base+'#plot">'+L('Build your place','ابني مكانك')+' ✦</a>'
 const group=(name,items)=>'<details><summary>'+name+'<small>'+items.length+'</small></summary>'+items.map((v,i)=>anchor(v,i)).join('')+'</details>'
 root.innerHTML=`<link rel="stylesheet" href="/studio-nav.css"><div dir="${L('ltr','rtl')}">
-<div class="bar">${brand}<nav>${entries.slice(1).map((v,i)=>anchor(v,i)).join('')}</nav>${lang}${build}
+<div class="bar">${brand}<nav>${entries.slice(1).map((v,i)=>anchor(v,i)).join('')}</nav>${lang}${cta}
 <button aria-expanded="false" aria-label="${label}" aria-controls="panel"><i></i><i></i><i></i></button></div>
 <dialog id="panel" aria-label="${label}" data-lenis-prevent><div class="cap">${brand}${lang}<button aria-label="${close}" autofocus>×</button></div>
 <div class="scroll" data-lenis-prevent><div class="list">${entries.map((e,i)=>anchor(e,i,true)).join('')}
@@ -67,10 +67,3 @@ root.addEventListener('click',e=>{
  }
 })
 
-
-// fetch a page as soon as a finger or pointer lands on its link, so moving between pages feels instant
-if(HTMLScriptElement.supports?.('speculationrules')){
- const s=document.createElement('script');s.type='speculationrules'
- s.textContent=JSON.stringify({prefetch:[{where:{href_matches:'/*'},eagerness:'moderate'}]})
- document.head.append(s)
-}
