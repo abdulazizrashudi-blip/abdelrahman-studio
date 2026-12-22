@@ -1,0 +1,24 @@
+/* Phone motion (mobile-motion.js): each moving piece is its own finished layer */
+.ribbon{position:absolute;left:50%;top:50%;width:75%;aspect-ratio:1;margin:-37.5% 0 0 -37.5%;cursor:grab;touch-action:pan-y pinch-zoom;will-change:transform,opacity}
+.ribbon .float{position:absolute;inset:0;animation:ribbon-float 5.4s ease-in-out infinite}
+.ribbon :is(img,canvas){position:absolute!important;inset:0;width:100%;height:100%;animation:ribbon-turn 82s linear infinite}
+.ribbon canvas{opacity:0}
+.ribbon.ready canvas{opacity:1}
+.ribbon.ready img{visibility:hidden}
+.ribbon.resting :is(.float,img,canvas){animation-play-state:paused}
+@keyframes ribbon-float{0%,100%{transform:translate3d(0,-1.5%,0)}50%{transform:translate3d(0,1.5%,0)}}
+@keyframes ribbon-turn{to{transform:rotate(-360deg)}}
+.gentle .echo{display:none}
+.gentle .traveller canvas{transform:none}
+.gentle :is(.apparatus,.statement,#top .pin,.cinema figure,.script,.horizon,.dust,.traveller,.rail,.dark,.portalScene,.dusk,.iris,.inside,.film){will-change:transform}
+.gentle [data-card]{will-change:transform,opacity;backface-visibility:hidden}
+.gentle [data-card] .photo{box-shadow:0 8px 22px #0007}
+.gentle .horizon{background:linear-gradient(#13081299,#18132588 50%,#0c0a0f69),url(/lagoon-sm.webp) 50%/cover}
+.gentle .passage{background:#100f1a;contain:strict}
+.gentle #top .film{clip-path:none;background:none;overflow:hidden;display:block;visibility:hidden}
+.gentle .film:after{content:none}
+.gentle .iris{position:absolute;overflow:hidden;border-radius:50%;contain:strict}
+.gentle .inside{position:absolute;display:grid;place-items:center;overflow:hidden;contain:strict;background:linear-gradient(#151215f2,#190d05f5),url(/covers/reel-sm.webp) 50%/cover #17110f}
+.gentle .cinema figure{box-shadow:0 14px 30px #0c05066b}
+.gentle #archive{box-shadow:none}
+.gentle dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
