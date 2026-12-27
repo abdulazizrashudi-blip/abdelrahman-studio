@@ -77,5 +77,16 @@
       "destination": "/ar/",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(webp|png|jpg|svg|mp4|woff2|bin)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
   ]
 }

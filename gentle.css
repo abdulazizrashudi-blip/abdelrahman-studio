@@ -22,3 +22,5 @@
 .gentle .cinema figure{box-shadow:0 14px 30px #0c05066b}
 .gentle #archive{box-shadow:none}
 .gentle dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* a card is never an empty hole while its picture arrives */
+.gentle :is(.grid .photo,[data-card] .photo,.cinema figure){background-color:#241a28}

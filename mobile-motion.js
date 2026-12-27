@@ -32,6 +32,7 @@ export function motion({ $: q, all, ar }, onCard, go, onFilm) {
   ribbon.innerHTML = '<div class="float"><img src="/ribbon-0.webp" alt=""><canvas width="416" height="416"></canvas></div>'
   old.replaceWith(ribbon)
   const canvas = ribbon.querySelector('canvas')
+  const link = navigator.connection || {}
   let worker, paused = false, playing = null
   const start = () => {
     if (worker || !canvas.transferControlToOffscreen) return
@@ -39,7 +40,7 @@ export function motion({ $: q, all, ar }, onCard, go, onFilm) {
       const view = canvas.transferControlToOffscreen()
       worker = new Worker('/ribbon-worker.js')
       worker.onmessage = () => ribbon.classList.add('ready')
-      worker.postMessage({ canvas: view, run: !!playing }, [view])
+      worker.postMessage({ canvas: view, file: link.downlink >= 8 && link.effectiveType === '4g' ? '/ribbon.bin' : '/ribbon-lite.bin', run: !!playing }, [view])
     } catch {}
   }
   const play = (on) => {
@@ -245,8 +246,13 @@ export function motion({ $: q, all, ar }, onCard, go, onFilm) {
   const watch = new ResizeObserver(() => { later ||= setTimeout(() => { later = 0; measure() }, 90) })
   ;[top, films, work, archive, studio, footer].forEach((el) => watch.observe(el))
   measure()
-  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300))
-  if (document.readyState === 'complete') idle(start)
-  else addEventListener('load', () => idle(start))
-  if (navigator.connection?.saveData) worker = null
+  // pictures come first: the ribbon frames wait until the page is loaded and nothing on screen is missing,
+  // and a slow or metered connection keeps the finished still (it still spins and floats)
+  const settle = () => {
+    if (link.saveData || /2g|3g/.test(link.effectiveType || '')) return
+    const missing = [...document.images].some((im) => { if (im.complete) return false; const r = im.getBoundingClientRect(); return r.width && r.bottom > -H && r.top < H * 2 })
+    if (missing || document.readyState !== 'complete') setTimeout(settle, 600)
+    else start()
+  }
+  setTimeout(settle, 900)
 }

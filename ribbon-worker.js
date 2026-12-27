@@ -1,6 +1,6 @@
 // Plays the ready-made ribbon frames off the main thread, so scrolling never waits for it.
-// Neighbouring frames are blended, which turns 120 pictures into continuous motion.
-const N = 120, STEP = N / 16.5
+// Neighbouring frames are blended, which turns 60 or 120 pictures into continuous motion.
+let N = 120, STEP = N / 16.5
 let ctx, size, blobs, near = new Map(), pos = 0, goal = 0, run = false, busy = 0, last = 0, drawn = -1, timer = 0
 const wrap = (i) => ((i % N) + N) % N
 const frame = self.requestAnimationFrame ? (f) => requestAnimationFrame(f) : (f) => setTimeout(() => f(performance.now()), 16)
@@ -54,7 +54,9 @@ onmessage = async ({ data }) => {
   if (data.canvas) {
     ctx = data.canvas.getContext('2d')
     size = data.canvas.width
-    const buf = await (await fetch('/ribbon.bin')).arrayBuffer(), head = new DataView(buf)
+    const buf = await (await fetch(data.file, { priority: 'low' })).arrayBuffer(), head = new DataView(buf)
+    N = head.getUint32(0, true)
+    STEP = N / 16.5
     let at = 4 + N * 4
     blobs = Array.from({ length: N }, (_, i) => { const n = head.getUint32(4 + i * 4, true), b = new Blob([new Uint8Array(buf, at, n)], { type: 'image/webp' }); at += n; return b })
   }
