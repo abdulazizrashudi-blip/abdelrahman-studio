@@ -8,6 +8,7 @@ const entries=[
  ['motion-graphics-videos.html',L('Motion Graphics Videos','موشن جرافيكس'),'screen/0.webp'],
  ['courses.html',L('Courses','الكورسات'),'covers/lab.webp'],
  ['orbit.html',L('Orbit','المدار'),'orbital-view.webp'],
+ ['gifts.html',L('Gifts','الهدايا'),'covers/35-sm.webp'],
  ['services.html',L('Services','الخدمات'),'covers/15-sm.webp']]
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;')
 const anchor=([url,name,img],i,card=false)=>'<a href="'+base+url+'" '+(page===url?'aria-current="page"':'')+(card?' class="card" style="--i:'+i+'"':'')+'>'+(card?'<small>0'+(i+1)+'</small><img loading="lazy" alt="" src="/'+img+'">':'')+'<bdi>'+esc(name)+'</bdi>'+(card?'<span>↗</span>':'')+'</a>'

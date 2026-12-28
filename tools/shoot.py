@@ -2,7 +2,7 @@
 import asyncio,os,sys,glob,io,struct,subprocess,argparse,re
 from playwright.async_api import async_playwright
 from PIL import Image
-a=argparse.ArgumentParser(); a.add_argument('url'); a.add_argument('slug'); a.add_argument('--click'); a.add_argument('--turn',action='store_true'); a.add_argument('--wait',type=float,default=5); a.add_argument('--sec',type=int,default=8); a=a.parse_args()
+a=argparse.ArgumentParser(); a.add_argument('url'); a.add_argument('slug'); a.add_argument('--click'); a.add_argument('--turn',action='store_true'); a.add_argument('--css',default='',help='e.g. hide a dated offer bar'); a.add_argument('--pose',help='js file that sets up window.pose(u), u 0..1, for the 3D cover'); a.add_argument('--wait',type=float,default=5); a.add_argument('--sec',type=int,default=8); a=a.parse_args()
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ID=max(int(re.match(r'\d+',os.path.basename(f))[0]) for f in glob.glob('covers/[0-9]*.webp'))+1
 if os.path.isdir(a.slug): ID=int(open(f'{a.slug}/.id').read())
@@ -12,11 +12,16 @@ async def opened(b,w,h,d=1):
     c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=d); g=await c.new_page(); g.set_default_timeout(120000)
     await g.goto(a.url,wait_until='load'); await g.wait_for_timeout(a.wait*1000)
     if a.click: await g.get_by_text(a.click).first.click(); await g.wait_for_timeout(a.wait*1000)
+    if a.css: await g.add_style_tag(content=a.css)
     return g
 async def stills(b):
-    g=await opened(b,1600,1000,1.25); await g.screenshot(path=T+'/cover.png')
+    g=await opened(b,1600,1000,1.25)
+    if a.pose: await g.evaluate(open(a.pose).read()); await g.wait_for_timeout(2500); await g.evaluate('pose(.5)')
+    await g.screenshot(path=T+'/cover.png')
     if a.turn:
-        for i in range(25): await g.mouse.move(80+1440*i/24,480); await g.wait_for_timeout(500 if i else 1800); await g.screenshot(path=f'{T}/t{i:02}.png')
+        for i in range(25):
+            if a.pose: await g.evaluate(f'pose({i/24})'); await g.screenshot(path=f'{T}/t{i:02}.png'); continue
+            await g.mouse.move(80+1440*i/24,480); await g.wait_for_timeout(500 if i else 1800); await g.screenshot(path=f'{T}/t{i:02}.png')
     await g.context.close(); g=await opened(b,1600,900); H=await g.evaluate('document.documentElement.scrollHeight-innerHeight')
     for i in range(4): await g.evaluate(f"scrollTo({{top:{H*(i+.6)/4.6},behavior:'instant'}})"); await g.wait_for_timeout(2200); await g.screenshot(path=f'{T}/s{i}.png')
     await g.context.close()

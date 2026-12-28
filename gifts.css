@@ -1,0 +1,25 @@
+/* The Forever gifts: a strip on the home page and the gifts page */
+#gifts{position:relative;padding:9vh var(--pad,5vw) 7vh;color:#fff}
+#gifts .say{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 60px;margin-bottom:34px}
+#gifts small{display:block;font:600 14px/1.5 Alex,'Manrope Variable',sans-serif;color:#ffd3a1}
+#gifts h2{margin:.25em 0 .3em;font:800 clamp(32px,4.4vw,70px)/1.25 'Manrope Variable',Alex,sans-serif;letter-spacing:normal;text-wrap:balance}
+#gifts p{margin:0;max-width:54ch;font:500 clamp(16px,1.25vw,20px)/1.8 'Manrope Variable',Alex,sans-serif;color:#fffd}
+.giftGo{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.giftGo a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;font:700 17px/1.4 'Manrope Variable',Alex,sans-serif;text-decoration:none;color:inherit;border:1px solid currentColor}
+.giftGo a.buy{background:#ff6a2b;border-color:#ff6a2b;color:#1b0d05}
+.giftGo a:focus-visible,.giftRow a:focus-visible{outline:3px solid #ffb27d;outline-offset:3px}
+.giftRow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.giftRow a{display:block;border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.giftRow img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+@media (hover:hover){.giftRow a:hover{transform:translateY(-8px) rotate(-1deg)}.giftGo a:hover{filter:brightness(1.08)}}
+.article .giftRow{grid-template-columns:repeat(4,1fr);margin:24px 0 8px}
+.article .giftGo{margin:28px 0}
+@media (max-width:800px){
+  #gifts{padding-block:64px 48px}
+  #gifts .say{margin-bottom:24px}
+  #gifts .giftRow{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad,5vw)*-1);padding-inline:var(--pad,5vw);scrollbar-width:none}
+  #gifts .giftRow::-webkit-scrollbar{display:none}
+  #gifts .giftRow a{flex:0 0 58vw;scroll-snap-align:center}
+  .article .giftRow{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.giftRow a{transition:none}}
