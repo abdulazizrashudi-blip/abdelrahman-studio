@@ -1,7 +1,7 @@
 #!/bin/bash
 # Commit, push to main, nudge Vercel if it misses the push, and compare every changed file with the live one.
-cd "$(dirname "$0")/.."; git add -A; git commit -qm "$1"; B=$(git rev-parse origin/main); git fetch -q
-[ "$B" = "$(git rev-parse origin/main)" ] || { echo "main moved, stop"; exit 1; }
+cd "$(dirname "$0")/.."; git add -A; git commit -qm "$1"; B=$(git ls-remote origin refs/heads/main | cut -f1)
+git merge-base --is-ancestor "$B" HEAD || { echo "main moved, stop"; exit 1; }
 git push -q origin HEAD:main || exit 1
 FILES=$(git diff --name-only --diff-filter=AM "$B" HEAD | grep -v '^tools\|/\.\|^\.\|vercel.json'); S=https://abdelrahmanstudio.store/
 same(){ [ "$(curl -s "$S$1"|sha1sum)" = "$(sha1sum <"$1")" ]; }
