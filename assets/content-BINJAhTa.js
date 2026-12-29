@@ -25,7 +25,7 @@ ${o}
 </div>
 <button hidden class="motionSwitch" aria-label="${t(`Pause motion`,`إيقاف الحركة`)}">Ⅱ</button><div class="deck">
 <a href="#work">${S} ${t(`Explore work`,`استكشف الأعمال`)}</a>
-<button class="reel"><img src="/covers/reel-sm.webp" alt="">${t(`Web reel`,`عرض المواقع`)} <span>00:48</span></button>
+<button class="reel"><img src="/covers/reel-sm.webp" alt="">${t(`Web reel`,`عرض المواقع`)} <span>00:40</span></button>
 </div></div>
 <div class="film"><div class="reelCaption"><small>01 / 03 · ${t(`Web design`,`تصميم المواقع`)}</small><strong>${t(`In motion`,`شغلنا بيتحرّك`)}</strong></div><video loop muted playsinline preload="none" poster="/covers/reel.webp"></video><button class="reel">${C} ${t(`Play showreel`,`شاهد العرض`)}</button></div>
 </div></section>
