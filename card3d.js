@@ -1,6 +1,6 @@
 // Two covers are real 3D scenes: the camera of the original site was moved through them and every
 // angle saved. The card plays those angles (turning the stag, opening the door) without a 3D engine.
-const SCENES = { 33: 'goldhart', 34: 'spartan', 35: 'forever' }
+const SCENES = { 33: 'goldhart/2', 34: 'spartan', 35: 'forever', 36: 'messi' }
 const link = navigator.connection || {}, still = matchMedia('(prefers-reduced-motion:reduce)').matches
 const small = matchMedia('(max-width:900px)').matches
 const slow = link.saveData || /2g|3g/.test(link.effectiveType || '')
