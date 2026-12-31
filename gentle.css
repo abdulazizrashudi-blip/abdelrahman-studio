@@ -25,9 +25,9 @@
 /* a card is never an empty hole while its picture arrives */
 .gentle :is(.grid .photo,[data-card] .photo,.cinema figure){background-color:#241a28}
 
-/* the first two stories open the archive in wider cards */
+/* the four 3D stories open the archive in wider cards */
 @media (min-width:1001px){
   #archive .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   #archive .grid [data-id]{grid-column:span 2}
-  #archive .grid :is([data-id="33"],[data-id="36"]){grid-column:span 3}
+  #archive .grid :is([data-id="33"],[data-id="36"],[data-id="37"],[data-id="34"]){grid-column:span 3}
 }
